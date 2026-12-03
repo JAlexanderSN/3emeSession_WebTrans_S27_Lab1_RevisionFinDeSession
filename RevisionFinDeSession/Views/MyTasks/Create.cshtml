@@ -23,6 +23,16 @@
                 <span asp-validation-for="Comments" class="text-danger"></span>
             </div>
             <div class="form-group">
+                @* ProjectId viene del nombre de la propiedad de la foreing key en mytask, ignora el display *@
+                <label asp-for="ProjectId" class="control-label">Projet</label>
+                @* Copiar y pegar contenido de arriba a abajo y para la view bag debe ser la misma que se coloco en el controlador  *@
+                <select asp-for="ProjectId" class="form-control" asp-items="ViewBag.ProjectId">
+                <option value="">Choisi un projet</option>
+				</select>
+                <span asp-validation-for="ProjectId" class="text-danger"></span>
+                <br />
+            </div>
+            <div class="form-group">
                 <input type="submit" value="@Locals["Create"]" class="btn btn-primary" />
             </div>
         </form>

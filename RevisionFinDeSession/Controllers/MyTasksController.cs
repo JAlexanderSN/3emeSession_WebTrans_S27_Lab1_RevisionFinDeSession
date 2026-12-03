@@ -1,6 +1,7 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
+using NuGet.Protocol;
 using RevisionFinDeSession.Data;
 using RevisionFinDeSession.Models;
 
@@ -18,13 +19,18 @@ namespace RevisionFinDeSession.Controllers
         // GET: Taches
         public async Task<IActionResult> Index()
         {
-            var myTasks = await _context.MyTasks.ToListAsync();
+            // Include para que muestre infos en index sobre una de las cosas de navegacion
+            var myTasks = await _context.MyTasks.Include(t => t.Project).ToListAsync();
             return View(myTasks);
         }
 
         // GET: Taches/Create
         public IActionResult Create()
         {
+
+            ViewBag.ProjectId = new SelectList(_context.Projects, "Id", "Name");
+            
+
             return View();
         }
 
@@ -41,6 +47,9 @@ namespace RevisionFinDeSession.Controllers
                 await _context.SaveChangesAsync();
                 return RedirectToAction(nameof(Index));
             }
+
+            ViewBag.ProjectId = new SelectList(_context.Projects, "Id", "Name");
+
             return View(tache);
         }
 
