@@ -10,7 +10,7 @@
 		// #D3D3D3 pour les lignes impaires
 		// #E4E4E4 pour les lignes paires
 
-		let trList = document.querySelectorAll(".AColorer")
+		let trList = document.querySelectorAll(".AColorer");
 
 		trList.forEach((tr, index) => {
 
@@ -30,11 +30,67 @@
 		// TODO: Il faut également retirer le bouton Complete et le remplacer par la date de complétion de la tâche
 		// Note: La date de complétion doit être affichée en format court et en gras. La méthode toLocaleDateString() de la classe Date va être utile.
 
+		let buttonList = document.querySelectorAll(".complete");
+
+		for (let button of buttonList){
+
+			button.addEventListener("click", function(event) {
+
+				let id = button.getAttribute("taskid");
+
+				let td = button.parentNode;
+
+
+
+				// AJAX JAVA POST
+
+				fetch("/MyTasks/Complete?" +  new URLSearchParams({ "id": id}), { method: "POST"})
+				// r.json porque en el controlador lo devuelvo asi
+				.then(r => r.json()) // r.text() ou r.json()
+				.then(data => {
+
+					let date = new Date(data);
+
+					td.innerHTML = "<b>" + date.toLocaleDateString() + "</b>";
+
+					// ou
+
+					// td.innerHTML = ""; // On peut mettre une string vide pour simplement effacer le contenu
+					// let b = document.createElement("b"); // Permet de créer un h2
+					// b.innerText = date.toLocaleDateString();
+					// td.appendChild(b);
+				})
+			});
+		}
 
 
 		// TODO: Ajouter un appel AJAX de type get pour effacer une tâche lorsque l'on clique sur le bouton Delete
 		// Note: Il faut également retirer le <tr> de la table
 		// Note: maintenant que l'on retire un élément, il faudrait mettre à jour notre alternance de couleur pour nos lignes!
+
+		let buttonList = document.querySelectorAll(".delete");
+
+		for(let button of buttonList) {
+
+			button.addEventListener("click", function(event) {
+
+				let id = button.getAttribute("taskid");
+
+				let td = button.parentNode;
+
+				
+
+				// AJAX JAVA GET
+
+				fetch("/MyTasks/Complete?" + new URLSearchParams({ "id": id}))
+				.then(r => r.)
+
+
+
+
+			})
+
+		}
 
      
 	</script>
