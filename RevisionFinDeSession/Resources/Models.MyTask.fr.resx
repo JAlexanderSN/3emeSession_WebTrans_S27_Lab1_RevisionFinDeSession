@@ -126,7 +126,13 @@
   <data name="Name" xml:space="preserve">
     <value>Nom</value>
   </data>
+  <data name="VideValidation" xml:space="preserve">
+    <value>{0} peut pas etre vide</value>
+  </data>
   <data name="Project" xml:space="preserve">
     <value>Projet</value>
+  </data>
+  <data name="LongueurValidation" xml:space="preserve">
+    <value>{0} doit avoir entre {2} et {1} caracteres de longeur</value>
   </data>
 </root>

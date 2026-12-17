@@ -10,11 +10,14 @@ namespace RevisionFinDeSession.Models
         [Key]
         public int Id { get; set; }
 
-        [StringLength(maximumLength:64, MinimumLength =4)]
+        [Required(ErrorMessage = "VideValidation")]
+        [StringLength(64, MinimumLength =4, ErrorMessage = "LongueurValidation")]
         public string Name { get; set; }
 
-        [StringLength(maximumLength: 1024, MinimumLength = 10)]
+        [Required(ErrorMessage = "VideValidation")]
+        [StringLength(1024, MinimumLength = 10, ErrorMessage = "LongueurValidation")]
         public string Comments { get; set; }
+
         public DateTime? CompletionDate { get; set; }
 
 

@@ -19,7 +19,9 @@ namespace RevisionFinDeSession.Controllers
         // GET: Taches
         public async Task<IActionResult> Index()
         {
+            //
             // Include para que muestre infos en index sobre una de las cosas de navegacion
+            // 
             var myTasks = await _context.MyTasks.Include(t => t.Project).ToListAsync();
             return View(myTasks);
         }
@@ -60,7 +62,7 @@ namespace RevisionFinDeSession.Controllers
 
         // TODO: Ajouter une méthode Complete pour marquer une tâche comme complétée et retourner un JsonResult
 
-        [HttpPost]
+        [HttpGet]
         public async Task<IActionResult> Complete(int id)
         {
 
@@ -78,9 +80,9 @@ namespace RevisionFinDeSession.Controllers
             return Json(task.CompletionDate);
         }
 
-        
+
         // TODO: Ajouter une méthode Delete pour supprimer une tâche
-        
+        [HttpGet]
         public async Task<IActionResult> Delete(int id)
         {
 
@@ -95,7 +97,7 @@ namespace RevisionFinDeSession.Controllers
 
             _context.MyTasks.Remove(task);
 
-            await _context.SaveChangesAsync();
+            //await _context.SaveChangesAsync();
 
             return Ok();
 
